@@ -891,6 +891,7 @@ class UserAccount(BaseModelWithSetter):
         "TearsOfThemis",
         "StarRail",
         "ZenlessZoneZero",
+        "PetitPlanet",
     ]
     mission_games: List[str] = ["BBSMission"]
     user_stamina_threshold: int = 300

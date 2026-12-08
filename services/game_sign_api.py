@@ -33,6 +33,7 @@ __all__ = [
     "TearsOfThemisSign",
     "StarRailSign",
     "ZenlessZoneZeroSign",
+    "PetitPlanetSign",
 ]
 
 
@@ -355,9 +356,30 @@ class ZenlessZoneZeroSign(BaseGameSign):
         headers["Host"] = "act-nap-api.mihoyo.com"
 
 
+class PetitPlanetSign(BaseGameSign):
+    """
+    星布谷地 游戏签到
+    """
+
+    name = "星布谷地"
+    en_name = "PetitPlanet"
+    act_id = "e202611241658231"
+    game_id = 10
+    url_reward = "https://api-takumi.mihoyo.com/event/luna/hyg/home"
+    url_info = "https://api-takumi.mihoyo.com/event/luna/hyg/info"
+    url_sign = "https://api-takumi.mihoyo.com/event/luna/hyg/sign"
+    headers_general = BaseGameSign.headers_general.copy()
+    headers_reward = BaseGameSign.headers_reward.copy()
+    for headers in headers_general, headers_reward:
+        headers["x-rpc-signgame"] = "hyg"
+        headers["Origin"] = "https://act.mihoyo.com"
+        headers["Referer"] = "https://act.mihoyo.com/"
+
+
 BaseGameSign.available_game_signs.add(GenshinImpactSign)
 BaseGameSign.available_game_signs.add(HonkaiImpact3Sign)
 BaseGameSign.available_game_signs.add(HoukaiGakuen2Sign)
 BaseGameSign.available_game_signs.add(TearsOfThemisSign)
 BaseGameSign.available_game_signs.add(StarRailSign)
 BaseGameSign.available_game_signs.add(ZenlessZoneZeroSign)
+BaseGameSign.available_game_signs.add(PetitPlanetSign)
